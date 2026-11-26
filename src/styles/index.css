@@ -19,19 +19,7 @@ body {
   width: 100%;
 }
 
-/* Custom Fine Art Gallery Framing Styles — Ultra-Slim Architectural Profiles */
-.frame-container {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Soft museum wall elevation shadow */
-.frame-elevation {
-  box-shadow:
-    0 24px 48px -12px rgba(20, 20, 19, 0.16),
-    0 8px 20px -6px rgba(20, 20, 19, 0.10),
-    0 2px 6px -1px rgba(20, 20, 19, 0.06);
-}
-
+/* Soft elevation for unframed prints */
 .print-only-elevation {
   box-shadow:
     0 18px 36px -10px rgba(20, 20, 19, 0.14),
@@ -68,24 +56,3 @@ body {
     0 24px 48px -12px rgba(20, 20, 19, 0.13),
     0 8px 20px -6px rgba(20, 20, 19, 0.07);
 }
-
-/* Inner Rabbet Shadow (between frame molding and mat board) */
-.frame-rabbet {
-  box-shadow: inset 0 1px 4px rgba(20, 20, 19, 0.16);
-}
-
-/* Beveled Mat Board Opening (Biseles del paspartú de algodón) */
-.mat-bevel-opening {
-  box-shadow:
-    0 0 0 1px rgba(215, 208, 196, 0.85),
-    inset 0 1px 3px rgba(20, 20, 19, 0.12);
-}
-
-/* Archival Metadata Stamp */
-.archive-stamp {
-  font-family: 'Space Mono', monospace;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6E6A63;
-}
-

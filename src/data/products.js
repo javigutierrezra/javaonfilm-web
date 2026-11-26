@@ -6,11 +6,11 @@
  */
 
 export const FORMAT_OPTIONS = [
-  { id: "print-20x30", type: "print", label: "Print 20×30 cm", priceCLP: 24000, priceUSD: 25, requiresFrame: false },
-  { id: "print-30x45", type: "print", label: "Print 30×45 cm", priceCLP: 34000, priceUSD: 36, requiresFrame: false },
-  { id: "frame-30x45", type: "frame", label: "Enmarcado 30×45 cm", priceCLP: 52000, priceUSD: 55, requiresFrame: true },
-  { id: "frame-40x60", type: "frame", label: "Enmarcado 40×60 cm", priceCLP: 68000, priceUSD: 72, requiresFrame: true },
-  { id: "frame-50x75", type: "frame", label: "Enmarcado 50×75 cm", priceCLP: 85000, priceUSD: 90, requiresFrame: true }
+  { id: "print-20x30", type: "print", label: "Print 20×30 cm", priceCLP: 24000, requiresFrame: false },
+  { id: "print-30x45", type: "print", label: "Print 30×45 cm", priceCLP: 34000, requiresFrame: false },
+  { id: "frame-30x45", type: "frame", label: "Enmarcado 30×45 cm", priceCLP: 52000, requiresFrame: true },
+  { id: "frame-40x60", type: "frame", label: "Enmarcado 40×60 cm", priceCLP: 68000, requiresFrame: true },
+  { id: "frame-50x75", type: "frame", label: "Enmarcado 50×75 cm", priceCLP: 85000, requiresFrame: true }
 ];
 
 export const FRAME_OPTIONS = [
@@ -28,7 +28,6 @@ export const SERIES_CATEGORIES = [
 export const PRODUCTS = [
   {
     id: "arraialdocabo-02",
-    archiveCode: "001",
     series: "viajes",
     seriesLabel: "Viajes",
     title: "Arraial do Cabo",
@@ -39,14 +38,11 @@ export const PRODUCTS = [
     film: "Kodak Gold 200",
     camera: "Olympus mju I",
     orientation: "vertical",
-    story: "Arraial do Cabo, Brasil. Capturada en 35mm con Kodak Gold 200.",
     image: "/images/ArraialDoCabo.jpeg",
-    price: 24000,
-    priceUSD: 25
+    price: 24000
   },
   {
     id: "pandeazucar-06",
-    archiveCode: "002",
     series: "viajes",
     seriesLabel: "Viajes",
     title: "Pan de Azúcar",
@@ -58,14 +54,11 @@ export const PRODUCTS = [
     film: "Kodak Gold 200",
     camera: "Olympus mju I",
     orientation: "vertical",
-    story: "Río de Janeiro, Brasil. Capturada en 35mm con Kodak Gold 200.",
     image: "/images/PandeAzucar.jpeg",
-    price: 24000,
-    priceUSD: 25
+    price: 24000
   },
   {
     id: "cisnes-04",
-    archiveCode: "003",
     series: "viajes",
     seriesLabel: "Viajes",
     title: "Cisnes",
@@ -76,10 +69,8 @@ export const PRODUCTS = [
     film: "Kodak Gold 200",
     camera: "Olympus mju I",
     orientation: "horizontal",
-    story: "Jardín Botánico, Chile. Capturada en 35mm con Kodak Gold 200.",
     image: "/images/Cisnes.jpeg",
-    price: 24000,
-    priceUSD: 25
+    price: 24000
   }
 ];
 

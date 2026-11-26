@@ -6,29 +6,25 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
   if (!isOpen) return null;
 
   const totalCLP = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const totalUSD = Math.round(totalCLP / 940);
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
     
-    let text = `*SELECCIÓN DE OBRAS — JAVA ON FILM*%0A`;
-    text += `----------------------------------------%0A`;
-    text += `Hola, me gustaría encargar las siguientes piezas del archivo:%0A%0A`;
+    let text = `*PEDIDO — JAVA ON FILM*%0A%0A`;
 
     cart.forEach((item, index) => {
       const fullImgUrl = window.location.origin + item.image;
       
-      text += `*${index + 1}. ${item.title}*%0A`;
-      text += `   • Lugar: ${item.location}%0A`;
+      text += `*${index + 1}. ${item.title}* (${item.location})%0A`;
       text += `   • Formato: ${item.size}%0A`;
       text += `   • Terminación: ${item.frame}%0A`;
       text += `   • Cantidad: ${item.quantity}%0A`;
-      text += `   • Valor: $${(item.price * item.quantity).toLocaleString('es-CL')} CLP%0A`;
-      text += `   • Referencia: ${fullImgUrl}%0A%0A`;
+      text += `   • Subtotal: $${(item.price * item.quantity).toLocaleString('es-CL')} CLP%0A`;
+      text += `   • Foto: ${fullImgUrl}%0A%0A`;
     });
 
-    text += `*TOTAL ESTIMADO:* $${totalCLP.toLocaleString('es-CL')} CLP (~$${totalUSD} USD)%0A%0A`;
-    text += `Quedo atento a la disponibilidad y coordinación de envío.`;
+    text += `*TOTAL:* $${totalCLP.toLocaleString('es-CL')} CLP%0A%0A`;
+    text += `Hola! Quiero encargar estos cuadros.`;
 
     const phone = STORE_CONFIG.whatsAppNumber || "56968449779";
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
@@ -47,18 +43,13 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
           
           {/* Header */}
           <div className="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E6E1DA] flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#9C968E] block">
-                Archivo 35mm
-              </span>
-              <h2 className="text-xl font-serif font-normal text-[#141413] mt-0.5">
-                Selección de Obras
-              </h2>
-            </div>
+            <h2 className="text-xl font-serif font-normal text-[#141413]">
+              Carrito
+            </h2>
             <button
               onClick={onClose}
               className="p-2 text-[#6E6A63] hover:text-[#141413] transition-colors"
-              aria-label="Cerrar selección"
+              aria-label="Cerrar carrito"
             >
               <X className="w-5 h-5 stroke-[1.25]" />
             </button>
@@ -68,17 +59,19 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
           <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 divide-y divide-[#E6E1DA]">
             {cart.length === 0 ? (
               <div className="text-center py-20 sm:py-24 space-y-2">
-                <p className="font-serif text-lg text-[#141413]">Tu selección está vacía</p>
+                <p className="font-serif text-lg text-[#141413]">Tu carrito está vacío</p>
                 <p className="text-xs text-[#6E6A63] font-light max-w-xs mx-auto">
-                  Explora la colección para configurar obras impresas o enmarcadas a medida.
+                  Elige una fotografía para configurarla como lámina o cuadro enmarcado.
                 </p>
               </div>
             ) : (
               cart.map((item, index) => (
                 <div key={item.cartItemId || index} className="py-5 first:pt-0 last:pb-0 flex gap-4 sm:gap-5">
-                  <div className="w-16 h-20 bg-[#F4F0EA] border border-[#E6E1DA] p-1.5 flex items-center justify-center shrink-0">
-                    <img src={item.image} alt={item.title} className="max-w-full max-h-full object-contain" />
-                  </div>
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-16 h-20 object-cover shrink-0 bg-[#F4F0EA]"
+                  />
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
@@ -86,16 +79,17 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
                       <button
                         onClick={() => onRemoveItem(index)}
                         className="text-[#9C968E] hover:text-[#141413] transition-colors p-0.5"
-                        title="Quitar de la selección"
+                        title="Quitar"
                       >
                         <Trash2 className="w-3.5 h-3.5 stroke-[1.5]" />
                       </button>
                     </div>
-                    <p className="text-[10px] sm:text-[11px] font-mono text-[#6E6A63] uppercase tracking-wider truncate">{item.location}</p>
+                    <p className="text-[10px] sm:text-[11px] font-mono text-[#6E6A63] uppercase tracking-wider truncate">
+                      {item.location}
+                    </p>
                     
                     <div className="text-[11px] text-[#6E6A63] mt-1.5 space-y-0.5 font-light">
-                      <p className="truncate">{item.size}</p>
-                      <p className="truncate">Terminación: {item.frame}</p>
+                      <p className="truncate">{item.size} · {item.frame}</p>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between gap-2">
@@ -123,28 +117,19 @@ export default function CartDrawer({ isOpen, onClose, cart, onUpdateQuantity, on
 
           {/* Footer Checkout */}
           {cart.length > 0 && (
-            <div className="p-5 sm:p-8 border-t border-[#E6E1DA] bg-[#FDFCFA] space-y-4 sm:space-y-5">
+            <div className="p-5 sm:p-8 border-t border-[#E6E1DA] bg-[#FDFCFA] space-y-4">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.15em] text-[#6E6A63]">Total Estimado</span>
-                <div className="text-right">
-                  <span className="text-base sm:text-lg font-mono text-[#141413] block">
-                    ${totalCLP.toLocaleString('es-CL')} CLP
-                  </span>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#9C968E]">
-                    Aprox. ${totalUSD} USD
-                  </span>
-                </div>
+                <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#6E6A63]">Total</span>
+                <span className="text-base sm:text-lg font-mono text-[#141413]">
+                  ${totalCLP.toLocaleString('es-CL')} CLP
+                </span>
               </div>
-
-              <p className="text-[11px] text-[#6E6A63] font-light leading-relaxed border-t border-[#E6E1DA] pt-3">
-                Cada obra es producida bajo pedido en papel Fine Art y despachada con embalaje de conservación a todo Chile.
-              </p>
 
               <button
                 onClick={handleCheckout}
-                className="w-full py-3.5 sm:py-4 bg-[#141413] hover:bg-[#2A2A28] text-[#FAF8F5] text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 sm:py-4 bg-[#141413] hover:bg-[#2A2A28] text-[#FAF8F5] text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] transition-colors flex items-center justify-center gap-2"
               >
-                <span>Solicitar Encargo vía WhatsApp</span>
+                <span>Encargar por WhatsApp</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             </div>

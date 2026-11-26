@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { STORE_CONFIG } from '../data/products';
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,7 +12,10 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
+
+    const text = `*CONSULTA WEB — JAVA ON FILM*%0A• *Nombre:* ${encodeURIComponent(formData.name)}%0A• *Email:* ${encodeURIComponent(formData.email)}%0A• *Mensaje:* ${encodeURIComponent(formData.message)}`;
+    const phone = STORE_CONFIG.whatsAppNumber || "56968449779";
+    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
 
   return (
@@ -32,76 +35,59 @@ export default function Contact() {
           
           {/* Form */}
           <div className="lg:col-span-7">
-            {submitted ? (
-              <div className="p-8 border border-[#E6E1DA] bg-[#FDFCFA] space-y-4">
-                <h3 className="text-xl font-serif text-[#141413]">Mensaje enviado</h3>
-                <p className="text-xs text-[#6E6A63] font-light">
-                  Te responderé pronto a <span className="text-[#141413] font-mono">{formData.email}</span>.
-                </p>
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: '', email: '', message: '' });
-                  }}
-                  className="px-6 py-3 bg-[#141413] text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.18em]"
-                >
-                  Enviar otro mensaje
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-1.5">
-                    <label className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6E6A63] block">
-                      Nombre
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Tu nombre"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] rounded-none"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6E6A63] block">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="tu@email.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] rounded-none"
-                    />
-                  </div>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6E6A63] block">
+                    Nombre
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Tu nombre"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] rounded-none"
+                  />
                 </div>
 
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6E6A63] block">
-                    Mensaje
+                    Email
                   </label>
-                  <textarea
+                  <input
+                    type="email"
                     required
-                    rows="3"
-                    placeholder="Escribe tu consulta..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] resize-none rounded-none"
+                    placeholder="tu@email.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] rounded-none"
                   />
                 </div>
+              </div>
 
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#141413] hover:bg-[#2A2A28] text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.18em] transition-colors"
-                >
-                  Enviar
-                </button>
-              </form>
-            )}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#6E6A63] block">
+                  Mensaje
+                </label>
+                <textarea
+                  required
+                  rows="3"
+                  placeholder="Escribe tu consulta..."
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full py-2.5 bg-transparent border-b border-[#E6E1DA] text-sm text-[#141413] placeholder:text-[#9C968E] focus:outline-none focus:border-[#141413] resize-none rounded-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#141413] hover:bg-[#2A2A28] text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <span>Enviar por WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.5]" />
+              </button>
+            </form>
           </div>
 
           {/* Direct Links */}

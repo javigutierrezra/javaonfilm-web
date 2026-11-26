@@ -13,6 +13,8 @@ export default function ProductDetail({ onAddToCart, onOpenZoom }) {
   useEffect(() => {
     if (product?.orientation) {
       setSelectedOrientation(product.orientation);
+      setFitMode('margin');
+      setCropPosition('center');
     }
   }, [product]);
   const [selectedFormat, setSelectedFormat] = useState(FORMAT_OPTIONS[2]);
@@ -51,7 +53,6 @@ export default function ProductDetail({ onAddToCart, onOpenZoom }) {
 
   const formattedSizeLabel = getFormattedSizeLabel(selectedFormat, selectedOrientation);
   const totalCLP = selectedFormat.priceCLP;
-  const totalUSD = selectedFormat.priceUSD;
 
   const getScalePercentage = (fmtId) => {
     switch (fmtId) {
@@ -133,7 +134,6 @@ export default function ProductDetail({ onAddToCart, onOpenZoom }) {
       orientation: selectedOrientation === 'horizontal' ? 'Horizontal' : 'Vertical',
       frame: frameLabel,
       price: totalCLP,
-      priceUSD: totalUSD,
       quantity: 1
     });
   };

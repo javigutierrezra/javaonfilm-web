@@ -20,7 +20,6 @@ export default {
         sans: ['Plus Jakarta Sans', 'sans-serif'],
         serif: ['Cormorant Garamond', 'Georgia', 'serif'],
         mono: ['Space Mono', 'monospace'],
-        hand: ['Caveat', 'cursive'],
       }
     },
   },
