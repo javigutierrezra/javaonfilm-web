@@ -43,7 +43,7 @@ export default function Portfolio({ onOpenZoom }) {
                 </a>
               </div>
               <p className="text-xs sm:text-sm text-[#6E6A63] font-light">
-                35mm · Viajes, caballos y rollos revelados. Algunas fotografías disponibles como cuadros.
+                Mis rollos en 35mm: fotos del día a día, viajes y caballos. Algunas disponibles para enmarcar.
               </p>
             </div>
           </div>

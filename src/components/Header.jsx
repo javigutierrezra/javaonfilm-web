@@ -52,7 +52,7 @@ export default function Header({ cartCount, onOpenCart }) {
 
   const navLinks = [
     { name: 'Inicio', path: '/' },
-    { name: 'Portafolio', path: '/portafolio' },
+    { name: 'Rollos', path: '/rollos' },
     { name: 'Cuadros', path: '/prints' },
     { name: 'Sobre mí', path: '/about' },
     { name: 'Contacto', path: '/contact' }

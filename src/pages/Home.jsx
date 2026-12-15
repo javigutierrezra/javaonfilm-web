@@ -34,15 +34,15 @@ export default function Home({ onOpenZoom }) {
               </div>
 
               <p className="text-sm sm:text-base text-[#6E6A63] leading-relaxed max-w-md font-light">
-                Mi archivo visual en película analógica. Recorre todas las fotografías del portafolio o elige tus favoritas de viajes y caballos para llevarlas en cuadro.
+                Mis rollos revelados del día a día en @javaonfilm, y una selección de viajes y caballos disponibles para llevar en cuadro.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3.5">
                 <Link
-                  to="/portafolio"
+                  to="/rollos"
                   className="px-7 py-3.5 bg-[#141413] hover:bg-[#2A2A28] text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.2em] transition-colors inline-flex items-center gap-3 group"
                 >
-                  <span>Ver Portafolio</span>
+                  <span>Ver Rollos</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform stroke-[1.5]" />
                 </Link>
                 <a
@@ -65,7 +65,7 @@ export default function Home({ onOpenZoom }) {
             {/* Right: Photographer Portrait */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <div
-                onClick={() => navigate('/portafolio')}
+                onClick={() => navigate('/rollos')}
                 className="group cursor-pointer overflow-hidden max-w-md w-full"
               >
                 <img
@@ -87,7 +87,7 @@ export default function Home({ onOpenZoom }) {
             <div key={i} className="flex items-center gap-8 shrink-0">
               <span>@javaonfilm</span>
               <span className="text-[#8C4A32]">·</span>
-              <span>Portafolio 35mm</span>
+              <span>Rollos 35mm</span>
               <span className="text-[#8C4A32]">·</span>
               <span>Olympus mju I</span>
               <span className="text-[#8C4A32]">·</span>
@@ -114,15 +114,15 @@ export default function Home({ onOpenZoom }) {
               <ArrowUpRight className="w-3 h-3" />
             </a>
             <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#141413]">
-              Portafolio
+              Rollos
             </h2>
           </div>
 
           <Link
-            to="/portafolio"
+            to="/rollos"
             className="text-xs font-mono uppercase tracking-[0.16em] text-[#141413] hover:text-[#8C4A32] inline-flex items-center gap-2 transition-colors"
           >
-            <span>Ver feed completo ({feedPhotos.length})</span>
+            <span>Ver todos los rollos ({feedPhotos.length})</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
           </Link>
         </div>
@@ -259,7 +259,7 @@ export default function Home({ onOpenZoom }) {
                 Medidas especiales
               </h3>
               <p className="text-xs text-[#6E6A63] font-light leading-relaxed">
-                ¿Quieres encargar otra foto del portafolio o un tamaño distinto?
+                ¿Quieres encargar otra foto de los rollos o un tamaño distinto?
               </p>
             </div>
             <Link

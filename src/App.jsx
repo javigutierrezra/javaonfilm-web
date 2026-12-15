@@ -84,6 +84,10 @@ export default function App() {
               element={<Home onOpenZoom={(product) => setZoomedProduct(product)} />}
             />
             <Route
+              path="/rollos"
+              element={<Portfolio onOpenZoom={(photo) => setZoomedProduct(photo)} />}
+            />
+            <Route
               path="/portafolio"
               element={<Portfolio onOpenZoom={(photo) => setZoomedProduct(photo)} />}
             />
