@@ -1,8 +1,8 @@
 /**
- * BASE DE DATOS DE FOTOGRAFÍAS Y ARCHIVO - JavaOnFilm
+ * BASE DE DATOS DE FOTOGRAFÍAS Y CUADROS - JavaOnFilm
  * ===================================================
- * Archivo fotográfico 35mm: Viajes y Caballos.
- * Capturado con Olympus mju I & Kodak Gold 200.
+ * - PRODUCTS: Fotografías seleccionadas disponibles para venta como Print o Cuadro Enmarcado.
+ * - PORTFOLIO_PHOTOS: Todas las fotografías del feed @javaonfilm (incluye fotos personales y cuadros).
  */
 
 export const FORMAT_OPTIONS = [
@@ -74,9 +74,80 @@ export const PRODUCTS = [
   }
 ];
 
+export const PORTFOLIO_PHOTOS = [
+  {
+    id: "pf-arraial",
+    title: "Arraial do Cabo",
+    location: "Arraial do Cabo, Brasil",
+    year: "2025",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/ArraialDoCabo.jpeg",
+    productId: "arraialdocabo-02"
+  },
+  {
+    id: "pf-caballo",
+    title: "Tarde de equitación",
+    location: "Chile",
+    year: "2025",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/about-horse-film.jpg"
+  },
+  {
+    id: "pf-pandeazucar",
+    title: "Pan de Azúcar",
+    location: "Río de Janeiro, Brasil",
+    year: "2024",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/PandeAzucar.jpeg",
+    productId: "pandeazucar-06"
+  },
+  {
+    id: "pf-avion",
+    title: "En ruta",
+    location: "Vuelo al atardecer",
+    year: "2025",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/about-plane-sunset.jpg"
+  },
+  {
+    id: "pf-cisnes",
+    title: "Cisnes",
+    location: "Jardín Botánico, Chile",
+    year: "2024",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/Cisnes.jpeg",
+    productId: "cisnes-04"
+  },
+  {
+    id: "pf-studio",
+    title: "Detrás del lente",
+    location: "Santiago, Chile",
+    year: "2024",
+    film: "35mm B&W",
+    camera: "35mm",
+    image: "/images/hero-photographer.jpg"
+  },
+  {
+    id: "pf-rollos",
+    title: "Olympus mju I & Kodak Gold",
+    location: "Archivo 35mm",
+    year: "2025",
+    film: "Kodak Gold 200",
+    camera: "Olympus mju I",
+    image: "/images/about-camera-film.jpg"
+  }
+];
+
 export const STORE_CONFIG = {
   storeName: "JavaOnFilm",
   whatsAppNumber: "56968449779",
   instagramUrl: "https://instagram.com/javaonfilm",
+  // URL JSON de Behold.so para sincronizar @javaonfilm automáticamente:
+  instagramFeedUrl: "https://feeds.behold.so/uHYUEqjdCCjygvczJ3Fq",
   email: "javaonfilm@gmail.com"
 };

@@ -19,6 +19,7 @@ import FullPhotoModal from './components/FullPhotoModal';
 
 // Pages
 import Home from './pages/Home';
+import Portfolio from './pages/Portfolio';
 import Prints from './pages/Prints';
 import ProductDetail from './pages/ProductDetail';
 import About from './pages/About';
@@ -81,6 +82,10 @@ export default function App() {
             <Route
               path="/"
               element={<Home onOpenZoom={(product) => setZoomedProduct(product)} />}
+            />
+            <Route
+              path="/portafolio"
+              element={<Portfolio onOpenZoom={(photo) => setZoomedProduct(photo)} />}
             />
             <Route
               path="/prints"

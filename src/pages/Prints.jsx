@@ -37,10 +37,10 @@ export default function Prints({ onOpenZoom }) {
         <div className="border-b border-[#E6E1DA] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#8C4A32] block mb-1">
-              35mm
+              Venta a Pedido · 35mm
             </span>
             <h1 className="text-3xl sm:text-4xl font-serif font-normal text-[#141413]">
-              Fotografías
+              Cuadros · Viajes &amp; Caballos
             </h1>
           </div>
 
@@ -79,7 +79,7 @@ export default function Prints({ onOpenZoom }) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8 animate-fade-up">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} onOpenZoom={onOpenZoom} />
             ))}

@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { X, ArrowUpRight } from 'lucide-react';
 
 export default function FullPhotoModal({ product, onClose }) {
+  const navigate = useNavigate();
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -13,6 +16,9 @@ export default function FullPhotoModal({ product, onClose }) {
   }, [product, onClose]);
 
   if (!product) return null;
+
+  // Determines if this photo can be configured & purchased as a print/frame
+  const purchasableId = product.productId || (product.price ? product.id : null);
 
   return (
     <div
@@ -34,21 +40,36 @@ export default function FullPhotoModal({ product, onClose }) {
           </button>
         </div>
 
-        {/* Clean Uncropped Full Resolution Photo without extra box */}
+        {/* Clean Uncropped Full Resolution Photo */}
         <img
           src={product.image}
           alt={product.title}
-          className="max-h-[76vh] w-auto max-w-full object-contain shadow-2xl"
+          className="max-h-[70vh] w-auto max-w-full object-contain shadow-2xl"
         />
 
-        {/* Minimal Caption */}
-        <div className="mt-4 text-center space-y-0.5 px-2">
-          <h3 className="text-xl sm:text-2xl font-serif font-normal text-[#FAF8F5]">
-            {product.title}
-          </h3>
-          <p className="text-[10px] sm:text-[11px] font-mono text-[#9C968E] uppercase tracking-[0.14em]">
-            {product.location} · {product.year}
-          </p>
+        {/* Caption & Optional Buy Print CTA */}
+        <div className="mt-5 text-center space-y-3 px-2">
+          <div className="space-y-0.5">
+            <h3 className="text-xl sm:text-2xl font-serif font-normal text-[#FAF8F5]">
+              {product.title}
+            </h3>
+            <p className="text-[10px] sm:text-[11px] font-mono text-[#9C968E] uppercase tracking-[0.14em]">
+              {product.location} · {product.year} {product.film ? `· ${product.film}` : ''}
+            </p>
+          </div>
+
+          {purchasableId && (
+            <button
+              onClick={() => {
+                onClose();
+                navigate(`/prints/${purchasableId}`);
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FAF8F5] hover:bg-[#E6E1DA] text-[#141413] text-[10px] font-mono uppercase tracking-[0.18em] transition-colors"
+            >
+              <span>Disponible en cuadro · Configurar</span>
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.5]" />
+            </button>
+          )}
         </div>
       </div>
     </div>
