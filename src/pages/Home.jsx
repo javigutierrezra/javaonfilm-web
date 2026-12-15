@@ -128,7 +128,7 @@ export default function Home({ onOpenZoom }) {
         </div>
 
         <div className="columns-2 md:columns-3 gap-3 sm:gap-5 space-y-3 sm:space-y-5">
-          {feedPhotos.slice(0, 6).map((photo) => (
+          {feedPhotos.slice(0, 12).map((photo) => (
             <div
               key={photo.id}
               onClick={() => onOpenZoom(photo)}

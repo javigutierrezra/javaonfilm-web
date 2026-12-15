@@ -3,7 +3,8 @@ import { PORTFOLIO_PHOTOS, STORE_CONFIG } from '../data/products';
 
 /**
  * Normaliza posts provenientes de Behold.so (JSON feed) o de Instagram Graph API
- * al formato usado por el portafolio de JavaOnFilm.
+ * al formato usado por Rollos de JavaOnFilm.
+ * Expande álbumes/carruseles para mostrar todas las fotografías individuales.
  */
 function normalizeInstagramPosts(rawData) {
   const items = Array.isArray(rawData)
@@ -14,41 +15,71 @@ function normalizeInstagramPosts(rawData) {
     ? rawData.data
     : [];
 
-  return items
-    .map((item, index) => {
-      const image =
-        item.sizes?.large?.mediaUrl ||
-        item.sizes?.medium?.mediaUrl ||
-        item.sizes?.full?.mediaUrl ||
-        (item.mediaType === 'VIDEO' || item.media_type === 'VIDEO'
-          ? item.thumbnailUrl || item.thumbnail_url
-          : item.mediaUrl || item.media_url);
+  const result = [];
 
-      if (!image) return null;
+  items.forEach((item, index) => {
+    const rawCaption = item.prunedCaption || item.caption || '';
+    const firstLine = rawCaption.split('\n')[0]?.trim();
+    const title = firstLine
+      ? firstLine.length > 46
+        ? `${firstLine.slice(0, 46)}…`
+        : firstLine
+      : `35mm · #${index + 1}`;
 
-      const rawCaption = item.prunedCaption || item.caption || '';
-      const firstLine = rawCaption.split('\n')[0]?.trim();
-      const title = firstLine
-        ? firstLine.length > 46
-          ? `${firstLine.slice(0, 46)}…`
-          : firstLine
-        : `35mm · #${index + 1}`;
+    const year = item.timestamp
+      ? new Date(item.timestamp).getFullYear().toString()
+      : '35mm';
 
-      const year = item.timestamp
-        ? new Date(item.timestamp).getFullYear().toString()
-        : '35mm';
+    const permalink = item.permalink || STORE_CONFIG.instagramUrl;
 
-      return {
-        id: item.id || `ig-${index}`,
-        title,
-        location: '@javaonfilm',
-        year,
-        film: '35mm',
-        image,
-        permalink: item.permalink || STORE_CONFIG.instagramUrl
-      };
-    })
-    .filter(Boolean);
+    // Si es un carrusel con múltiples fotos, agregamos cada imagen
+    if (Array.isArray(item.children) && item.children.length > 0) {
+      item.children.forEach((child, childIdx) => {
+        const childImage =
+          child.sizes?.large?.mediaUrl ||
+          child.sizes?.medium?.mediaUrl ||
+          child.sizes?.full?.mediaUrl ||
+          (child.mediaType === 'VIDEO' || child.media_type === 'VIDEO'
+            ? child.thumbnailUrl || child.thumbnail_url
+            : child.mediaUrl || child.media_url);
+
+        if (!childImage) return;
+
+        result.push({
+          id: child.id || `${item.id || index}-${childIdx}`,
+          title,
+          location: '@javaonfilm',
+          year,
+          film: '35mm',
+          image: childImage,
+          permalink
+        });
+      });
+      return;
+    }
+
+    const image =
+      item.sizes?.large?.mediaUrl ||
+      item.sizes?.medium?.mediaUrl ||
+      item.sizes?.full?.mediaUrl ||
+      (item.mediaType === 'VIDEO' || item.media_type === 'VIDEO'
+        ? item.thumbnailUrl || item.thumbnail_url
+        : item.mediaUrl || item.media_url);
+
+    if (!image) return;
+
+    result.push({
+      id: item.id || `ig-${index}`,
+      title,
+      location: '@javaonfilm',
+      year,
+      film: '35mm',
+      image,
+      permalink
+    });
+  });
+
+  return result;
 }
 
 export function useInstagramFeed() {
