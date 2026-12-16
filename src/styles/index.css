@@ -63,6 +63,15 @@ body {
   }
 }
 
+/* Hide scrollbar for clean horizontal gallery sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Soft elevation for unframed prints */
 .print-only-elevation {
   box-shadow:

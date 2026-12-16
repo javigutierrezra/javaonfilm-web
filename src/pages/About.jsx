@@ -26,8 +26,8 @@ export default function About() {
           {/* Column 1: Viajes */}
           <div className="space-y-4">
             <img
-              src="/images/about-plane-sunset.jpg"
-              alt="Vista de avión al atardecer en 35mm"
+              src="/images/about-tropical-film.jpg"
+              alt="Lugar tropical con palmeras en 35mm"
               className="w-full h-auto block"
             />
             <div className="space-y-2">
@@ -47,7 +47,7 @@ export default function About() {
           <div className="space-y-4">
             <img
               src="/images/about-horse-film.jpg"
-              alt="Fotografía de caballo y equitación en 35mm"
+              alt="Jinete saltando en equitación en 35mm"
               className="w-full h-auto block"
             />
             <div className="space-y-2">
